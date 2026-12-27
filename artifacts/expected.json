@@ -1,0 +1,22 @@
+{
+  "T1-rock-ST": "111/111",
+  "T1-rock-BT": "101/101",
+  "T2-legal": "101/101",
+  "rock-one-clause": "101/111",
+  "rock-full-W4": "101/110",
+  "ternary-A-W1": "111/111",
+  "ternary-B-W1": "101/101",
+  "ternary-A-W2": "111/110",
+  "ternary-B-W2": "101/111",
+  "ternary-A-W3": "111/110",
+  "ternary-A-W4": "111/110",
+  "ternary-A-W5": "111/110",
+  "padding-W1": "110/111",
+  "padding-W2": "110/111",
+  "padding-W3": "110/111",
+  "padding-W4": "110/111",
+  "one-W1": "101/111",
+  "one-W2": "101/111",
+  "one-W4": "101/111",
+  "one-W5": "101/111"
+}

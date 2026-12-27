@@ -1,0 +1,30 @@
+{
+  "models": {
+    "rock": {"exogenous": {"U": [0, 1, 2, 3]}, "context": {"U": 3}, "nodes": [{"name": "ST", "values": [0, 1], "parents": ["U"], "table": [0, 0, 1, 1]}, {"name": "BT", "values": [0, 1], "parents": ["U"], "table": [0, 1, 0, 1]}, {"name": "SH", "values": [0, 1], "parents": ["ST"], "table": [0, 1]}, {"name": "BH", "values": [0, 1], "parents": ["BT", "SH"], "table": [0, 0, 1, 0]}, {"name": "BS", "values": [0, 1], "parents": ["SH", "BH"], "table": [0, 1, 1, 1]}]},
+    "ternary": {"exogenous": {"U": [0]}, "context": {"U": 0}, "nodes": [{"name": "A", "values": [0, 1, 2], "parents": [], "table": [0]}, {"name": "B", "values": [0, 1], "parents": [], "table": [0]}, {"name": "Y", "values": [0, 1], "parents": ["A"], "table": [1, 0, 1]}]},
+    "padding": {"exogenous": {"U": [0]}, "context": {"U": 0}, "nodes": [{"name": "A", "values": [0, 1], "parents": [], "table": [0]}, {"name": "D", "values": [0], "parents": [], "table": [0]}]},
+    "one": {"exogenous": {"U": [0]}, "context": {"U": 0}, "nodes": [{"name": "D", "values": [0], "parents": [], "table": [0]}], "lewis": {"states": [{"U": 0, "D": 0}], "s": 0, "R": [[0, 0, 0]]}}
+  },
+  "cases": [
+    {"id": "T1-rock-ST", "model": "rock", "cause": {"ST": 1}, "target": ["=", "BS", 1], "language": "W1"},
+    {"id": "T1-rock-BT", "model": "rock", "cause": {"BT": 1}, "target": ["=", "BS", 1], "language": "W1"},
+    {"id": "T2-legal", "model": "one", "cause": {"D": 0}, "target": ["=", "D", 0], "language": "W3", "column": "C2"},
+    {"id": "rock-one-clause", "model": "rock", "cause": {"BT": 1}, "target": ["=", "BS", 1], "language": "W1+clause", "extra": ["or", ["=", "SH", 0], ["=", "BH", 0]]},
+    {"id": "rock-full-W4", "model": "rock", "cause": {"BT": 1}, "target": ["=", "BS", 1], "language": "W4", "probe": {"witness": ["or", ["=", "SH", 0], ["=", "BH", 0]], "weaker": ["or", ["=", "BT", 1], ["=", "SH", 1]]}},
+    {"id": "ternary-A-W1", "model": "ternary", "cause": {"A": 0}, "target": ["=", "Y", 1], "language": "W1"},
+    {"id": "ternary-B-W1", "model": "ternary", "cause": {"B": 0}, "target": ["=", "Y", 1], "language": "W1"},
+    {"id": "ternary-A-W2", "model": "ternary", "cause": {"A": 0}, "target": ["=", "Y", 1], "language": "W2"},
+    {"id": "ternary-B-W2", "model": "ternary", "cause": {"B": 0}, "target": ["=", "Y", 1], "language": "W2"},
+    {"id": "ternary-A-W3", "model": "ternary", "cause": {"A": 0}, "target": ["=", "Y", 1], "language": "W3", "probe": {"witness": ["or", ["=", "A", 0], ["=", "A", 1]], "weaker": ["or", ["=", "A", 0], ["=", "A", 2]]}},
+    {"id": "ternary-A-W4", "model": "ternary", "cause": {"A": 0}, "target": ["=", "Y", 1], "language": "W4", "probe": {"witness": ["or", ["=", "A", 0], ["=", "A", 1]], "weaker": ["or", ["=", "A", 0], ["=", "A", 2]]}},
+    {"id": "ternary-A-W5", "model": "ternary", "cause": {"A": 0}, "target": ["=", "Y", 1], "language": "W5", "probe": {"witness": ["or", ["=", "A", 0], ["=", "A", 1]], "weaker": ["or", ["=", "A", 0], ["=", "A", 2]]}},
+    {"id": "padding-W1", "model": "padding", "cause": {"A": 0, "D": 0}, "target": ["=", "A", 0], "language": "W1"},
+    {"id": "padding-W2", "model": "padding", "cause": {"A": 0, "D": 0}, "target": ["=", "A", 0], "language": "W2"},
+    {"id": "padding-W3", "model": "padding", "cause": {"A": 0, "D": 0}, "target": ["=", "A", 0], "language": "W3"},
+    {"id": "padding-W4", "model": "padding", "cause": {"A": 0, "D": 0}, "target": ["=", "A", 0], "language": "W4"},
+    {"id": "one-W1", "model": "one", "cause": {"D": 0}, "target": ["=", "D", 0], "language": "W1", "column": "C2"},
+    {"id": "one-W2", "model": "one", "cause": {"D": 0}, "target": ["=", "D", 0], "language": "W2", "column": "C2"},
+    {"id": "one-W4", "model": "one", "cause": {"D": 0}, "target": ["=", "D", 0], "language": "W4", "column": "C2"},
+    {"id": "one-W5", "model": "one", "cause": {"D": 0}, "target": ["=", "D", 0], "language": "W5", "column": "C2"}
+  ]
+}
